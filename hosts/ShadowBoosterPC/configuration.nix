@@ -158,8 +158,8 @@
     packages = with pkgs; [
       kdePackages.kdeconnect-kde
       r2modman
-      owmods-gui
-      owmods-cli
+      # owmods-gui
+      # owmods-cli
 
       kdePackages.kate
       kdePackages.filelight
