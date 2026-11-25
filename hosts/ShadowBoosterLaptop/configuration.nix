@@ -202,6 +202,7 @@
       hyphen
       mythes
       languagetool
+      fasttext
     ];
   };
   programs.nix-ld = {
@@ -222,6 +223,7 @@
       freetype
     ];
   };
+  services.languagetool.enable = true;
 
   # Allow unfree packages
   nixpkgs.config = {
