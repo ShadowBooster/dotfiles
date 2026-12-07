@@ -184,7 +184,7 @@
       shellcheck
 
       #Gaming
-      nixpkgs-stable.discord # chat
+      stablePkgs.discord # chat
       steam # games
       prismlauncher # minecraft
       mcrcon # talking to minecraft
