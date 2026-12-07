@@ -83,7 +83,24 @@
   };
 
   # Printing
-  services.printing.enable = true;
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+
+  services.printing = {
+    enable = true;
+    drivers = with pkgs; [
+      cups-filters
+      cups-browsed
+      brlaser
+      epson-escpr
+      epson-escpr2
+    ];
+  };
+
+  services.ipp-usb.enable = true;
 
   # Audio
   services.pulseaudio.enable = false;
@@ -203,8 +220,10 @@
       mythes
       languagetool
       fasttext
+
     ];
   };
+
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
