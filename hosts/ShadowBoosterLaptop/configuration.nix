@@ -3,6 +3,7 @@
   pkgs,
   options,
   inputs,
+  stablePkgs,
   ...
 }:
 {
@@ -83,7 +84,24 @@
   };
 
   # Printing
-  services.printing.enable = true;
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+
+  services.printing = {
+    enable = true;
+    drivers = with pkgs; [
+      # cups-filters
+      # cups-browsed
+      # brlaser
+      # epson-escpr
+      # epson-escpr2
+    ];
+  };
+
+  services.ipp-usb.enable = true;
 
   # Audio
   services.pulseaudio.enable = false;
@@ -167,7 +185,7 @@
       shellcheck
 
       #Gaming
-      discord # chat
+      stablePkgs.discord # chat
       steam # games
       prismlauncher # minecraft
       mcrcon # talking to minecraft
@@ -202,8 +220,11 @@
       hyphen
       mythes
       languagetool
+      fasttext
+
     ];
   };
+
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
@@ -222,18 +243,11 @@
       freetype
     ];
   };
+  services.languagetool.enable = true;
 
   # Allow unfree packages
   nixpkgs.config = {
     allowUnfree = true;
-    packageOverrides = pkgs: {
-      unstable = import <nixos-unstable> {
-        inherit (config.nixpkgs) config;
-      };
-      stable = import <nixos-25.11> {
-        inherit (config.nixpkgs) config;
-      };
-    };
   };
 
   # List packages installed in system profile. To search, run:
