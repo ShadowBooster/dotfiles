@@ -184,7 +184,7 @@
       shellcheck
 
       #Gaming
-      stable.discord # chat
+      nixpkgs-stable.discord # chat
       steam # games
       prismlauncher # minecraft
       mcrcon # talking to minecraft
@@ -247,14 +247,6 @@
   # Allow unfree packages
   nixpkgs.config = {
     allowUnfree = true;
-    packageOverrides = pkgs: {
-      unstable = import <nixos-unstable> {
-        inherit (config.nixpkgs) config;
-      };
-      stable = import <nixos-26.11> {
-        inherit (config.nixpkgs) config;
-      };
-    };
   };
 
   # List packages installed in system profile. To search, run:

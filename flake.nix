@@ -7,12 +7,17 @@
       url = "github:mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
   outputs =
     { self, nixpkgs, ... }@inputs:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
+      stablePkgs = import inputs.nixpkgs-stable {
+        inherit system;
+        config.allowUnfree = true;
+      };
     in
     {
       nixosConfigurations.ShadowBoosterPC = nixpkgs.lib.nixosSystem {
@@ -24,7 +29,7 @@
       };
 
       nixosConfigurations.ShadowBoosterLaptop = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
+        specialArgs = { inherit inputs nixpkgs-stable; };
         modules = [
           ./hosts/ShadowBoosterLaptop/configuration.nix
           ./nixosModules/default.nix
