@@ -92,11 +92,11 @@
   services.printing = {
     enable = true;
     drivers = with pkgs; [
-      cups-filters
-      cups-browsed
-      brlaser
-      epson-escpr
-      epson-escpr2
+      # cups-filters
+      # cups-browsed
+      # brlaser
+      # epson-escpr
+      # epson-escpr2
     ];
   };
 
