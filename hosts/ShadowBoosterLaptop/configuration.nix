@@ -184,7 +184,7 @@
       shellcheck
 
       #Gaming
-      discord # chat
+      stable.discord # chat
       steam # games
       prismlauncher # minecraft
       mcrcon # talking to minecraft
@@ -251,7 +251,7 @@
       unstable = import <nixos-unstable> {
         inherit (config.nixpkgs) config;
       };
-      stable = import <nixos-25.11> {
+      stable = import <nixos-26.11> {
         inherit (config.nixpkgs) config;
       };
     };
