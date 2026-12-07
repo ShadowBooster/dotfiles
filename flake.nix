@@ -29,7 +29,7 @@
       };
 
       nixosConfigurations.ShadowBoosterLaptop = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs nixpkgs-stable; };
+        specialArgs = { inherit inputs stablePkgs; };
         modules = [
           ./hosts/ShadowBoosterLaptop/configuration.nix
           ./nixosModules/default.nix
