@@ -21,7 +21,7 @@
     in
     {
       nixosConfigurations.ShadowBoosterPC = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
+        specialArgs = { inherit inputs stablePkgs; };
         modules = [
           ./hosts/ShadowBoosterPC/configuration.nix
           ./nixosModules/default.nix

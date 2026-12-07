@@ -3,6 +3,7 @@
   pkgs,
   options,
   inputs,
+  stablePkgs,
   ...
 }:
 {
